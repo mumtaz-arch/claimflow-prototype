@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { Download } from "lucide-react";
 import { useClaimFlow } from "@/hooks/useClaimFlowStore";
 import {
@@ -37,12 +37,15 @@ export default function ReportsPage() {
     [state.claims]
   );
 
-  const inDateRange = (isoDate?: string) => {
-    if (!isoDate) return !dateFrom && !dateTo;
-    if (dateFrom && isoDate < dateFrom) return false;
-    if (dateTo && isoDate > dateTo) return false;
-    return true;
-  };
+  const inDateRange = useCallback(
+    (isoDate?: string) => {
+      if (!isoDate) return !dateFrom && !dateTo;
+      if (dateFrom && isoDate < dateFrom) return false;
+      if (dateTo && isoDate > dateTo) return false;
+      return true;
+    },
+    [dateFrom, dateTo]
+  );
 
   const projectRows = useMemo(() => {
     return state.projects
@@ -52,7 +55,7 @@ export default function ReportsPage() {
         return inDateRange(p.startDate);
       })
       .map((p) => ({ project: p, fin: getProjectFinancials(p, state) }));
-  }, [state, projectFilter, statusFilter, dateFrom, dateTo]);
+  }, [state, projectFilter, statusFilter, inDateRange]);
 
   const claimRows = useMemo(() => {
     return state.claims.filter((c) => {
@@ -60,7 +63,7 @@ export default function ReportsPage() {
       if (statusFilter !== "ALL" && c.status !== statusFilter) return false;
       return inDateRange(c.submissionDate || c.dueDate);
     });
-  }, [state.claims, projectFilter, statusFilter, dateFrom, dateTo]);
+  }, [state.claims, projectFilter, statusFilter, inDateRange]);
 
   const outstandingRows = useMemo(() => {
     return state.payments
@@ -76,7 +79,7 @@ export default function ReportsPage() {
         if (statusFilter !== "ALL" && r.status !== statusFilter) return false;
         return inDateRange(r.payment.dueDate);
       });
-  }, [state.payments, projectFilter, statusFilter, dateFrom, dateTo]);
+  }, [state.payments, projectFilter, statusFilter, inDateRange]);
 
   const retentionRows = useMemo(() => {
     return state.retentions.filter((r) => {
@@ -84,11 +87,11 @@ export default function ReportsPage() {
       if (statusFilter !== "ALL" && r.status !== statusFilter) return false;
       return inDateRange(r.expectedReleaseDate);
     });
-  }, [state.retentions, projectFilter, statusFilter, dateFrom, dateTo]);
+  }, [state.retentions, projectFilter, statusFilter, inDateRange]);
 
   const handleExportCSV = () => {
     let csv = "";
-    let filename = `claimflow-${tab}-report.csv`;
+    const filename = `claimflow-${tab}-report.csv`;
 
     if (tab === "projects") {
       csv = buildCSV(
