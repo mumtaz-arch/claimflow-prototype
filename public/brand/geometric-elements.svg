@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" width="360" height="80" fill="none">
+  <!-- Geometric stepped progress divider & corner bracket -->
+  <path d="M16 20H344" stroke="#E2E7EE" stroke-width="1" />
+  <rect x="16" y="18" width="56" height="4" rx="1" fill="#172B3D" />
+  <rect x="78" y="18" width="28" height="4" rx="1" fill="#34495E" />
+  <rect x="112" y="18" width="16" height="4" rx="1" fill="#18A999" />
+
+  <!-- Architectural corner bracket + stepped flow -->
+  <path d="M16 44V64H36" stroke="#172B3D" stroke-width="2" />
+  <rect x="48" y="52" width="36" height="4" rx="1" fill="#34495E" />
+  <rect x="48" y="60" width="24" height="4" rx="1" fill="#18A999" />
+
+  <!-- Stepped ledger bars -->
+  <rect x="252" y="44" width="92" height="3" rx="1" fill="#172B3D" fill-opacity="0.16" />
+  <rect x="252" y="52" width="68" height="3" rx="1" fill="#34495E" fill-opacity="0.35" />
+  <rect x="252" y="60" width="44" height="3" rx="1" fill="#18A999" />
+</svg>

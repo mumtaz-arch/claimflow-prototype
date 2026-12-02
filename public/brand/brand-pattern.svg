@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <rect width="120" height="120" fill="#F5F7FA" />
+  <!-- Subtle architectural ledger grid -->
+  <path d="M0 40H120M0 80H120M40 0V120M80 0V120" stroke="#172B3D" stroke-opacity="0.06" stroke-width="1" />
+  <!-- Minimal stepped progress marks -->
+  <rect x="12" y="16" width="16" height="3" rx="1" fill="#34495E" fill-opacity="0.14" />
+  <rect x="12" y="22" width="10" height="3" rx="1" fill="#18A999" fill-opacity="0.32" />
+  <rect x="72" y="56" width="16" height="3" rx="1" fill="#34495E" fill-opacity="0.14" />
+  <rect x="72" y="62" width="10" height="3" rx="1" fill="#18A999" fill-opacity="0.32" />
+  <rect x="32" y="96" width="16" height="3" rx="1" fill="#34495E" fill-opacity="0.14" />
+  <rect x="32" y="102" width="10" height="3" rx="1" fill="#18A999" fill-opacity="0.32" />
+</svg>

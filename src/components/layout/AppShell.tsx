@@ -20,6 +20,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useClaimFlow } from "@/hooks/useClaimFlowStore";
 import { Button, ConfirmDialog, ToastViewport } from "@/components/ui/primitives";
+import { ClaimFlowSymbol } from "@/components/shared/ClaimFlowLogo";
 
 const MAIN_NAV = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -60,9 +61,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
       >
         {active && (
-          <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-sky-300" />
+          <span className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-[#18A999]" />
         )}
-        <Icon className={cn("h-4 w-4 shrink-0", active ? "text-sky-300" : "text-slate-400 group-hover:text-slate-200")} />
+        <Icon className={cn("h-4 w-4 shrink-0", active ? "text-[#18A999]" : "text-slate-400 group-hover:text-slate-200")} />
         <span>{item.label}</span>
       </Link>
     );
@@ -71,13 +72,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-[#F6F7F9] text-slate-900">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-[236px] lg:shrink-0 lg:flex-col bg-[#13263E] text-white border-r border-[#0E1D30]">
+      <aside className="hidden lg:flex lg:w-[236px] lg:shrink-0 lg:flex-col bg-[#172B3D] text-white border-r border-[#0F1E2B]">
         <div className="flex h-14 items-center gap-2.5 border-b border-white/10 px-4">
-          <div className="flex h-7 w-7 items-center justify-center rounded bg-sky-400/15 border border-sky-300/30 text-sky-200 font-semibold text-xs">
-            CF
-          </div>
+          <ClaimFlowSymbol variant="dark" size={30} className="shrink-0" />
           <div className="min-w-0">
-            <p className="text-sm font-semibold tracking-tight text-white">ClaimFlow</p>
+            <p className="text-sm font-semibold tracking-tight text-white">
+              Claim<span className="font-medium text-slate-300">Flow</span>
+            </p>
             <p className="truncate text-[11px] text-slate-400">Progress Claim Admin</p>
           </div>
         </div>

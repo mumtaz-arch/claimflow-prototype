@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" width="240" height="56" fill="none">
+  <!-- Monochrome Solid Black -->
+  <g transform="translate(4, 4)">
+    <path
+      d="M34 11.5H19C13.753 11.5 9.5 15.753 9.5 21V27C9.5 32.247 13.753 36.5 19 36.5H34V30.5H19.5C17.291 30.5 15.5 28.709 15.5 26.5V21.5C15.5 19.291 17.291 17.5 19.5 17.5H34V11.5Z"
+      fill="#000000"
+    />
+    <rect x="20" y="21" width="18" height="4.5" rx="1.25" fill="#000000" />
+    <rect x="20" y="27.25" width="12.5" height="4.25" rx="1.25" fill="#000000" />
+  </g>
+  <text
+    x="56"
+    y="37"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="27"
+    font-weight="600"
+    letter-spacing="-0.6"
+    fill="#000000"
+  >Claim<tspan font-weight="500">Flow</tspan></text>
+</svg>

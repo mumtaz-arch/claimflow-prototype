@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 112" width="180" height="112" fill="none">
+  <!-- Centered Symbol -->
+  <g transform="translate(62, 8) scale(1.15)">
+    <path
+      d="M34 11.5H19C13.753 11.5 9.5 15.753 9.5 21V27C9.5 32.247 13.753 36.5 19 36.5H34V30.5H19.5C17.291 30.5 15.5 28.709 15.5 26.5V21.5C15.5 19.291 17.291 17.5 19.5 17.5H34V11.5Z"
+      fill="#172B3D"
+    />
+    <rect x="20" y="21" width="18" height="4.5" rx="1.25" fill="#34495E" />
+    <rect x="20" y="27.25" width="12.5" height="4.25" rx="1.25" fill="#18A999" />
+  </g>
+  <!-- Centered Wordmark -->
+  <text
+    x="90"
+    y="94"
+    text-anchor="middle"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="26"
+    font-weight="600"
+    letter-spacing="-0.6"
+    fill="#172B3D"
+  >Claim<tspan font-weight="500" fill="#34495E">Flow</tspan></text>
+</svg>
