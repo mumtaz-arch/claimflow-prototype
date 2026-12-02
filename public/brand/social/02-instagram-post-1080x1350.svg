@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" fill="none">
+  <!-- 2. Instagram Promotional Post (1080x1350, 4:5) -->
+  <rect width="1080" height="1350" fill="#F5F7FA" />
+  <!-- Top architectural bar -->
+  <rect width="1080" height="10" fill="#172B3D" />
+  <rect x="0" y="0" width="220" height="10" fill="#18A999" />
+
+  <!-- Official ClaimFlow Horizontal Logo -->
+  <g transform="translate(88, 92)">
+    <g transform="scale(1.35)">
+      <path
+        d="M34 11.5H19C13.753 11.5 9.5 15.753 9.5 21V27C9.5 32.247 13.753 36.5 19 36.5H34V30.5H19.5C17.291 30.5 15.5 28.709 15.5 26.5V21.5C15.5 19.291 17.291 17.5 19.5 17.5H34V11.5Z"
+        fill="#172B3D"
+      />
+      <rect x="20" y="21" width="18" height="4.5" rx="1.25" fill="#34495E" />
+      <rect x="20" y="27.25" width="12.5" height="4.25" rx="1.25" fill="#18A999" />
+    </g>
+    <text
+      x="72"
+      y="45"
+      font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      font-size="38"
+      font-weight="600"
+      letter-spacing="-0.8"
+      fill="#172B3D"
+    >Claim<tspan font-weight="500" fill="#34495E">Flow</tspan></text>
+  </g>
+
+  <!-- Headline -->
+  <text
+    x="88"
+    y="278"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="68"
+    font-weight="600"
+    letter-spacing="-1.6"
+    fill="#172B3D"
+  >Kelola Klaim Proyek,</text>
+  <text
+    x="88"
+    y="358"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="68"
+    font-weight="600"
+    letter-spacing="-1.6"
+    fill="#172B3D"
+  >Lebih Terstruktur.</text>
+
+  <!-- Supporting Message -->
+  <text
+    x="88"
+    y="436"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="30"
+    font-weight="400"
+    fill="#34495E"
+  >Pantau progress claim, dokumen, dan pembayaran</text>
+  <text
+    x="88"
+    y="478"
+    font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="30"
+    font-weight="400"
+    fill="#34495E"
+  >dalam satu platform.</text>
+
+  <!-- Restrained Teal structural bar -->
+  <rect x="88" y="524" width="96" height="5" rx="2.5" fill="#18A999" />
+
+  <!-- Clean SaaS Dashboard-Inspired Ledger Preview -->
+  <rect x="88" y="586" width="904" height="632" rx="16" fill="#FFFFFF" stroke="#DCE3EC" stroke-width="2" />
+
+  <!-- Preview Header -->
+  <rect x="88" y="586" width="904" height="72" rx="16" fill="#172B3D" />
+  <rect x="88" y="640" width="904" height="18" fill="#172B3D" />
+  <text x="128" y="631" font-family="Inter, sans-serif" font-size="22" font-weight="600" fill="#FFFFFF">Progress Claims — Ringkasan Proyek Aktif</text>
+  <rect x="820" y="608" width="136" height="30" rx="6" fill="#18A999" fill-opacity="0.2" stroke="#18A999" stroke-width="1.5" />
+  <text x="888" y="629" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#18A999">Terpusat</text>
+
+  <!-- Mini Ledger Summary Strip -->
+  <rect x="128" y="688" width="260" height="106" rx="10" fill="#F5F7FA" stroke="#E2E7EE" stroke-width="1.5" />
+  <text x="150" y="722" font-family="Inter, sans-serif" font-size="18" fill="#34495E">Progres Kumulatif</text>
+  <text x="150" y="766" font-family="Inter, sans-serif" font-size="34" font-weight="600" fill="#172B3D">65%</text>
+  <rect x="242" y="748" width="124" height="10" rx="5" fill="#DCE3EC" />
+  <rect x="242" y="748" width="80" height="10" rx="5" fill="#18A999" />
+
+  <rect x="410" y="688" width="260" height="106" rx="10" fill="#F5F7FA" stroke="#E2E7EE" stroke-width="1.5" />
+  <text x="432" y="722" font-family="Inter, sans-serif" font-size="18" fill="#34495E">Kelengkapan Dokumen</text>
+  <text x="432" y="766" font-family="Inter, sans-serif" font-size="30" font-weight="600" fill="#172B3D">Terverifikasi</text>
+
+  <rect x="692" y="688" width="260" height="106" rx="10" fill="#F5F7FA" stroke="#E2E7EE" stroke-width="1.5" />
+  <text x="714" y="722" font-family="Inter, sans-serif" font-size="18" fill="#34495E">Retensi Kontrak</text>
+  <text x="714" y="766" font-family="Inter, sans-serif" font-size="30" font-weight="600" fill="#172B3D">Terpantau</text>
+
+  <!-- Table Header -->
+  <line x1="128" y1="836" x2="952" y2="836" stroke="#E2E7EE" stroke-width="1.5" />
+  <text x="128" y="870" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#64748B">NO. KLAIM</text>
+  <text x="320" y="870" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#64748B">PEKERJAAN</text>
+  <text x="780" y="870" font-family="Inter, sans-serif" font-size="18" font-weight="600" fill="#64748B">STATUS</text>
+  <line x1="128" y1="890" x2="952" y2="890" stroke="#E2E7EE" stroke-width="1.5" />
+
+  <!-- Row 1 -->
+  <text x="128" y="944" font-family="Inter, sans-serif" font-size="22" font-weight="600" fill="#172B3D">CLM-2026-004</text>
+  <text x="320" y="944" font-family="Inter, sans-serif" font-size="21" fill="#34495E">Instalasi Electrical Gedung</text>
+  <rect x="780" y="916" width="160" height="40" rx="8" fill="#18A999" fill-opacity="0.14" />
+  <text x="860" y="943" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="600" fill="#117A6E">Approved</text>
+  <line x1="128" y1="978" x2="952" y2="978" stroke="#EDF1F6" stroke-width="1.5" />
+
+  <!-- Row 2 -->
+  <text x="128" y="1032" font-family="Inter, sans-serif" font-size="22" font-weight="600" fill="#172B3D">CLM-2026-009</text>
+  <text x="320" y="1032" font-family="Inter, sans-serif" font-size="21" fill="#34495E">Pekerjaan HVAC Commercial</text>
+  <rect x="780" y="1004" width="160" height="40" rx="8" fill="#E8EEF5" />
+  <text x="860" y="1031" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="600" fill="#172B3D">Under Review</text>
+  <line x1="128" y1="1066" x2="952" y2="1066" stroke="#EDF1F6" stroke-width="1.5" />
+
+  <!-- Row 3 -->
+  <text x="128" y="1120" font-family="Inter, sans-serif" font-size="22" font-weight="600" fill="#172B3D">CLM-2026-012</text>
+  <text x="320" y="1120" font-family="Inter, sans-serif" font-size="21" fill="#34495E">Fire Protection Installation</text>
+  <rect x="780" y="1092" width="160" height="40" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+  <text x="860" y="1119" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="600" fill="#34495E">Submitted</text>
+
+  <!-- Footer -->
+  <text x="88" y="1286" font-family="Inter, sans-serif" font-size="21" font-weight="500" fill="#34495E">claimflow-prototype.vercel.app</text>
+  <text x="992" y="1286" text-anchor="end" font-family="Inter, sans-serif" font-size="21" font-weight="500" fill="#64748B">Construction Progress Claim SaaS</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" fill="none">
+  <!-- 6. Seamless Brand Pattern based on the ClaimFlow C/F Symbol -->
+  <rect width="240" height="240" fill="#F5F7FA" />
+  <path d="M0 120H240M120 0V240" stroke="#172B3D" stroke-opacity="0.05" stroke-width="1" />
+
+  <!-- Symbol Tile A (top-left quadrant) -->
+  <g transform="translate(32, 32) scale(1.15)" opacity="0.14">
+    <path
+      d="M34 11.5H19C13.753 11.5 9.5 15.753 9.5 21V27C9.5 32.247 13.753 36.5 19 36.5H34V30.5H19.5C17.291 30.5 15.5 28.709 15.5 26.5V21.5C15.5 19.291 17.291 17.5 19.5 17.5H34V11.5Z"
+      fill="#172B3D"
+    />
+    <rect x="20" y="21" width="18" height="4.5" rx="1.25" fill="#34495E" />
+    <rect x="20" y="27.25" width="12.5" height="4.25" rx="1.25" fill="#18A999" />
+  </g>
+
+  <!-- Symbol Tile B (bottom-right quadrant, offset for seamless diagonal rhythm) -->
+  <g transform="translate(152, 152) scale(1.15)" opacity="0.14">
+    <path
+      d="M34 11.5H19C13.753 11.5 9.5 15.753 9.5 21V27C9.5 32.247 13.753 36.5 19 36.5H34V30.5H19.5C17.291 30.5 15.5 28.709 15.5 26.5V21.5C15.5 19.291 17.291 17.5 19.5 17.5H34V11.5Z"
+      fill="#172B3D"
+    />
+    <rect x="20" y="21" width="18" height="4.5" rx="1.25" fill="#34495E" />
+    <rect x="20" y="27.25" width="12.5" height="4.25" rx="1.25" fill="#18A999" />
+  </g>
+
+  <!-- Minimal geometric flow markers in alternate quadrants -->
+  <rect x="164" y="54" width="24" height="3.5" rx="1.5" fill="#34495E" fill-opacity="0.12" />
+  <rect x="164" y="62" width="14" height="3.5" rx="1.5" fill="#18A999" fill-opacity="0.28" />
+
+  <rect x="44" y="174" width="24" height="3.5" rx="1.5" fill="#34495E" fill-opacity="0.12" />
+  <rect x="44" y="182" width="14" height="3.5" rx="1.5" fill="#18A999" fill-opacity="0.28" />
+</svg>

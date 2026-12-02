@@ -1,8 +1,66 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React from "react";
-import { Download } from "lucide-react";
+import React, { useState } from "react";
+import { Download, Image as ImageIcon } from "lucide-react";
+
+const SOCIAL_ASSETS = [
+  {
+    id: "01",
+    title: "Instagram Profile / Brand Avatar",
+    spec: "1:1 · 1080 × 1080 px · Symbol-only",
+    file: "/brand/social/01-instagram-avatar-1080x1080.svg",
+    width: 1080,
+    height: 1080,
+    aspectClass: "aspect-square max-h-72 mx-auto",
+  },
+  {
+    id: "02",
+    title: "Instagram Promotional Post",
+    spec: "4:5 · 1080 × 1350 px · Product Introduction",
+    file: "/brand/social/02-instagram-post-1080x1350.svg",
+    width: 1080,
+    height: 1350,
+    aspectClass: "aspect-[4/5] max-h-80 mx-auto",
+  },
+  {
+    id: "03",
+    title: "Instagram Story / TikTok Cover",
+    spec: "9:16 · 1080 × 1920 px · Open Promo Frame",
+    file: "/brand/social/03-story-tiktok-cover-1080x1920.svg",
+    width: 1080,
+    height: 1920,
+    aspectClass: "aspect-[9/16] max-h-80 mx-auto",
+  },
+  {
+    id: "04",
+    title: "Website / LinkedIn Brand Banner",
+    spec: "16:9 · 1920 × 1080 px · Brand Positioning",
+    file: "/brand/social/04-linkedin-website-banner-1920x1080.svg",
+    width: 1920,
+    height: 1080,
+    aspectClass: "aspect-video w-full",
+  },
+  {
+    id: "05",
+    title: "Product Feature Banner",
+    spec: "16:9 · 1920 × 1080 px · 4 Core Modules",
+    file: "/brand/social/05-product-feature-banner-1920x1080.svg",
+    width: 1920,
+    height: 1080,
+    aspectClass: "aspect-video w-full",
+  },
+  {
+    id: "06",
+    title: "Seamless Symbol Brand Pattern",
+    spec: "Seamless Tile · 240 × 240 px · Repeatable",
+    file: "/brand/social/06-brand-pattern-symbol-tile.svg",
+    width: 1200,
+    height: 1200,
+    aspectClass: "aspect-video w-full",
+    isPattern: true,
+  },
+];
 
 const COLORS = [
   {
@@ -104,6 +162,49 @@ const LOGO_EXPORTS = [
 ];
 
 export default function BrandGuidelinesPage() {
+  const [exportingId, setExportingId] = useState<string | null>(null);
+
+  const downloadPng = async (asset: (typeof SOCIAL_ASSETS)[number]) => {
+    setExportingId(asset.id);
+    try {
+      const res = await fetch(asset.file);
+      const svgText = await res.text();
+      const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new window.Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = asset.width;
+        canvas.height = asset.height;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, asset.width, asset.height);
+          canvas.toBlob((blob) => {
+            if (blob) {
+              const dlUrl = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = dlUrl;
+              a.download = asset.file.split("/").pop()!.replace(".svg", ".png");
+              a.click();
+              URL.revokeObjectURL(dlUrl);
+            }
+            setExportingId(null);
+          }, "image/png");
+        } else {
+          setExportingId(null);
+        }
+        URL.revokeObjectURL(url);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        setExportingId(null);
+      };
+      img.src = url;
+    } catch {
+      setExportingId(null);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-5xl space-y-12 py-4">
       {/* Editorial Header */}
@@ -499,6 +600,74 @@ export default function BrandGuidelinesPage() {
               </a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 6. Social Media Marketing Asset Kit */}
+      <section className="space-y-5 border-t border-[#E2E7EE] pt-10">
+        <div>
+          <h2 className="text-lg font-semibold text-[#172B3D]">
+            6. Social Media Marketing Asset Kit
+          </h2>
+          <p className="mt-1 text-sm text-[#34495E]">
+            Enam aset pemasaran independen dengan dimensi standar Instagram, TikTok, LinkedIn,
+            dan website. Setiap aset dapat diunduh langsung sebagai <strong>PNG resolusi penuh</strong>{" "}
+            maupun vektor <strong>SVG</strong>.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SOCIAL_ASSETS.map((asset) => (
+            <div
+              key={asset.id}
+              className="overflow-hidden rounded-lg border border-[#E2E7EE] bg-white flex flex-col justify-between"
+            >
+              <div className="bg-[#F5F7FA] p-5 flex items-center justify-center min-h-[260px]">
+                {asset.isPattern ? (
+                  <div
+                    className="h-52 w-full rounded border border-[#E2E7EE]"
+                    style={{
+                      backgroundImage: `url('${asset.file}')`,
+                      backgroundRepeat: "repeat",
+                    }}
+                  />
+                ) : (
+                  <img
+                    src={asset.file}
+                    alt={asset.title}
+                    className={`${asset.aspectClass} rounded border border-[#E2E7EE] object-contain shadow-xs`}
+                  />
+                )}
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E7EE] px-4 py-3">
+                <div>
+                  <p className="text-xs font-semibold text-[#172B3D]">
+                    {asset.id}. {asset.title}
+                  </p>
+                  <p className="text-[11px] text-slate-500">{asset.spec}</p>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => downloadPng(asset)}
+                    disabled={exportingId === asset.id}
+                    className="inline-flex items-center gap-1 rounded bg-[#172B3D] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1f3950] disabled:opacity-50 cursor-pointer"
+                  >
+                    <ImageIcon className="h-3 w-3" />
+                    {exportingId === asset.id ? "Export..." : "PNG"}
+                  </button>
+                  <a
+                    href={asset.file}
+                    download
+                    className="inline-flex items-center gap-1 rounded border border-[#E2E7EE] px-2.5 py-1 text-xs font-medium text-[#172B3D] hover:bg-[#F5F7FA]"
+                  >
+                    <Download className="h-3 w-3" />
+                    SVG
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
     </div>
