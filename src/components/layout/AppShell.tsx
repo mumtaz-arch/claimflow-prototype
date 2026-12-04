@@ -116,9 +116,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="fixed inset-0 bg-slate-900/50"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 flex w-64 flex-col bg-[#13263E] text-white">
+          <aside className="relative z-10 flex w-64 flex-col bg-[#172B3D] text-white">
             <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
-              <span className="text-sm font-semibold">ClaimFlow</span>
+              <div className="flex items-center gap-2">
+                <ClaimFlowSymbol variant="dark" size={26} />
+                <span className="text-sm font-semibold">
+                  Claim<span className="font-medium text-slate-300">Flow</span>
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}

@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --cf-navy: #13263e;
-  --cf-navy-hover: #1b3557;
-  --cf-steel: #1e4e79;
-  --cf-canvas: #f6f7f9;
+  --cf-navy: #172b3d;
+  --cf-navy-hover: #1f3950;
+  --cf-steel: #34495e;
+  --cf-teal: #18a999;
+  --cf-canvas: #f5f7fa;
   --cf-surface: #ffffff;
   --cf-border: #e2e7ee;
   --cf-ink: #0f172a;
