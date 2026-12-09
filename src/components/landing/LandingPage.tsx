@@ -211,6 +211,7 @@ const BADGE_TONES = {
 
 export function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
   const [activePillarId, setActivePillarId] = useState<string>("claims");
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [leadName, setLeadName] = useState("");
@@ -467,42 +468,322 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4. Alur Kerja ClaimFlow (Deep Navy Band) */}
+        {/* 4. Alur Kerja ClaimFlow (Interactive Connected Stepper + Live Claim Flow) */}
         <section id="alur-kerja" className="bg-[#172B3D] text-white">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-            <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-semibold text-[#18A999]">
-                Alur Kerja ClaimFlow
-              </p>
-              <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                Dari pengajuan termin sampai pembayaran dan retensi, semua tersambung
-              </h2>
-              <p className="text-sm leading-relaxed text-slate-300">
-                Setiap tahapan saling terhubung ke data proyek yang sama, sehingga tim tidak
-                perlu menyalin ulang angka di banyak file.
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl space-y-3">
+                <p className="text-xs font-semibold text-[#18A999]">
+                  Alur Kerja ClaimFlow
+                </p>
+                <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  Dari pengajuan termin sampai pembayaran dan retensi, semua tersambung
+                </h2>
+                <p className="text-sm leading-relaxed text-slate-300">
+                  Klik tiap tahap di bawah untuk melihat bagaimana satu pengajuan klaim
+                  mengalir dari progres lapangan hingga pembayaran parsial dan retensi.
+                </p>
+              </div>
+              <p className="text-xs text-slate-400 tabular-nums">
+                Simulasi interaktif: CLM-2026-013 (Tahap {activeStepIdx + 1} dari 4)
               </p>
             </div>
 
-            <ol className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {WORKFLOW_STEPS.map((item) => (
-                <li
-                  key={item.step}
-                  className="flex flex-col justify-between border-t-2 border-[#18A999] bg-white/5 p-5"
-                >
-                  <div>
-                    <span className="text-xs font-semibold tabular-nums text-[#18A999]">
-                      Tahap {item.step}
-                    </span>
-                    <h3 className="mt-2 text-base font-semibold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                      {item.description}
+            {/* Connected Progress Stepper */}
+            <div className="relative mt-10">
+              {/* Desktop horizontal connector track */}
+              <div
+                className="pointer-events-none hidden lg:block absolute left-[12.5%] right-[12.5%] top-5 h-0.5 bg-white/15"
+                aria-hidden="true"
+              >
+                <div
+                  className="h-full bg-[#18A999] transition-all duration-300 motion-reduce:transition-none"
+                  style={{ width: `${(activeStepIdx / (WORKFLOW_STEPS.length - 1)) * 100}%` }}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {WORKFLOW_STEPS.map((item, idx) => {
+                  const isActive = idx === activeStepIdx;
+                  const isPassed = idx < activeStepIdx;
+                  return (
+                    <button
+                      key={item.step}
+                      type="button"
+                      onClick={() => setActiveStepIdx(idx)}
+                      aria-current={isActive ? "step" : undefined}
+                      className={`group relative flex flex-col items-start rounded-lg border p-4 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18A999] ${
+                        isActive
+                          ? "border-[#18A999] bg-white/10"
+                          : "border-white/12 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold tabular-nums transition-colors ${
+                            isActive
+                              ? "bg-[#18A999] text-[#0A221F]"
+                              : isPassed
+                                ? "bg-[#18A999]/25 text-[#5CE1D2] border border-[#18A999]/50"
+                                : "bg-white/10 text-slate-300"
+                          }`}
+                        >
+                          {item.step}
+                        </span>
+                        <span className="text-xs font-medium text-slate-300">
+                          Tahap {item.step}
+                        </span>
+                      </div>
+                      <h3 className="mt-3 text-sm font-semibold text-white">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                        {item.description}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Live Claim Visualization Panel */}
+            <div className="mt-6 overflow-hidden rounded-lg border border-white/15 bg-white text-[#172B3D]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E7EE] bg-[#F5F7FA] px-5 py-3">
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span className="font-semibold text-[#172B3D] tabular-nums">
+                    CLM-2026-013
+                  </span>
+                  <span className="text-slate-400">/</span>
+                  <span className="text-[#34495E]">
+                    Instalasi Electrical Gedung Perkantoran (Kontrak Rp850.000.000)
+                  </span>
+                </div>
+                <span className="rounded bg-[#172B3D]/8 px-2.5 py-0.5 text-[11px] font-semibold text-[#172B3D]">
+                  Tahap {WORKFLOW_STEPS[activeStepIdx].step}: {WORKFLOW_STEPS[activeStepIdx].title}
+                </span>
+              </div>
+
+              <div className="p-5 sm:p-6">
+                {activeStepIdx === 0 && (
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
+                    <div className="md:col-span-7 space-y-3">
+                      <p className="text-xs font-medium text-[#526071]">
+                        Progres Pekerjaan Kumulatif (Periode Desember 2026)
+                      </p>
+                      <div className="flex items-baseline justify-between">
+                        <span className="text-2xl font-semibold tabular-nums text-[#172B3D]">
+                          80%
+                        </span>
+                        <span className="text-xs font-medium text-[#0F6E63] tabular-nums">
+                          Sebelumnya 65% + Periode ini 15%
+                        </span>
+                      </div>
+                      <div className="h-3 w-full overflow-hidden rounded-full bg-[#E2E7EE] flex">
+                        <div className="h-full bg-[#34495E]" style={{ width: "65%" }} />
+                        <div className="h-full bg-[#18A999]" style={{ width: "15%" }} />
+                      </div>
+                      <div className="flex flex-wrap gap-4 text-[11px] text-[#526071]">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-sm bg-[#34495E]" />
+                          Progres sebelumnya (65%)
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-sm bg-[#18A999]" />
+                          Klaim periode ini (+15%)
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-5 rounded-md border border-[#E2E7EE] bg-[#F5F7FA] p-4 space-y-2">
+                      <p className="text-xs text-[#526071]">Nilai Klaim Periode Ini</p>
+                      <p className="text-xl font-semibold tabular-nums text-[#172B3D]">
+                        Rp127.500.000
+                      </p>
+                      <p className="text-xs text-[#34495E]">
+                        Status awal: <strong>Draft</strong> (siap dilampiri berkas pendukung)
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {activeStepIdx === 1 && (
+                  <div className="space-y-3">
+                    <p className="text-xs font-medium text-[#526071]">
+                      Dokumen Pendukung Tertaut ke CLM-2026-013 (Contoh Checklist Kontrak)
+                    </p>
+                    <div className="divide-y divide-[#E2E7EE] rounded-md border border-[#E2E7EE]">
+                      {[
+                        {
+                          name: "BA_Opname_Termin3_Electrical.pdf",
+                          type: "Berita Acara",
+                          status: "Verified",
+                          tone: "teal" as const,
+                        },
+                        {
+                          name: "Progress_Report_80pct_Des2026.pdf",
+                          type: "Progress Report",
+                          status: "Verified",
+                          tone: "teal" as const,
+                        },
+                        {
+                          name: "INV-MTP-2026-013_Waskita.pdf",
+                          type: "Invoice",
+                          status: "Pending Review",
+                          tone: "navy" as const,
+                        },
+                      ].map((doc) => (
+                        <div
+                          key={doc.name}
+                          className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm"
+                        >
+                          <div>
+                            <p className="font-medium text-[#172B3D]">{doc.name}</p>
+                            <p className="text-xs text-[#526071]">{doc.type}</p>
+                          </div>
+                          <span
+                            className={`rounded border px-2.5 py-0.5 text-xs font-medium ${BADGE_TONES[doc.tone]}`}
+                          >
+                            {doc.status}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeStepIdx === 2 && (
+                  <div className="space-y-4">
+                    <p className="text-xs font-medium text-[#526071]">
+                      Riwayat Perpindahan Status Approval (Validasi Workflow)
+                    </p>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      {[
+                        { label: "Draft", note: "Disusun admin", active: false, done: true },
+                        { label: "Submitted", note: "Terkirim ke QS", active: false, done: true },
+                        { label: "Under Review", note: "Verifikasi berkas", active: false, done: true },
+                        { label: "Approved", note: "Invoice terbentuk", active: true, done: false },
+                      ].map((st) => (
+                        <div
+                          key={st.label}
+                          className={`rounded-md border p-3.5 ${
+                            st.active
+                              ? "border-[#18A999] bg-[#18A999]/10"
+                              : "border-[#E2E7EE] bg-[#F5F7FA]"
+                          }`}
+                        >
+                          <p
+                            className={`text-xs font-semibold ${
+                              st.active ? "text-[#0F6E63]" : "text-[#172B3D]"
+                            }`}
+                          >
+                            {st.label}
+                          </p>
+                          <p className="mt-1 text-[11px] text-[#526071]">{st.note}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-xs text-[#34495E]">
+                      Jika berkas kurang, status dapat dialihkan ke <strong>Revision Required</strong>{" "}
+                      beserta catatan revisi yang tercatat di timeline.
                     </p>
                   </div>
-                </li>
-              ))}
-            </ol>
+                )}
+
+                {activeStepIdx === 3 && (
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+                    <div className="md:col-span-7 rounded-md border border-[#E2E7EE] bg-[#F5F7FA] p-4 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs font-semibold text-[#172B3D]">
+                          Pencatatan Pembayaran Parsial (INV-MTP-2026-013)
+                        </p>
+                        <span
+                          className={`rounded border px-2 py-0.5 text-[11px] font-medium ${BADGE_TONES.amber}`}
+                        >
+                          Partially Paid
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-3 gap-2 text-xs">
+                        <div>
+                          <p className="text-[#526071]">Nilai Invoice</p>
+                          <p className="mt-0.5 font-semibold tabular-nums text-[#172B3D]">
+                            Rp127.500.000
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[#526071]">Diterima</p>
+                          <p className="mt-0.5 font-semibold tabular-nums text-[#0F6E63]">
+                            Rp50.000.000
+                          </p>
+                        </div>
+                        <div>
+                          <p className="text-[#526071]">Sisa Tagihan</p>
+                          <p className="mt-0.5 font-semibold tabular-nums text-amber-800">
+                            Rp77.500.000
+                          </p>
+                        </div>
+                      </div>
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-[#DCE3EC]">
+                        <div className="h-full bg-[#18A999]" style={{ width: "39%" }} />
+                      </div>
+                    </div>
+
+                    <div className="md:col-span-5 rounded-md border border-[#E2E7EE] bg-[#F5F7FA] p-4 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs font-semibold text-[#172B3D]">
+                          Retensi Proyek (5%)
+                        </p>
+                        <span
+                          className={`rounded border px-2 py-0.5 text-[11px] font-medium ${BADGE_TONES.slate}`}
+                        >
+                          Held
+                        </span>
+                      </div>
+                      <p className="text-lg font-semibold tabular-nums text-[#172B3D]">
+                        Rp42.500.000
+                      </p>
+                      <p className="text-xs text-[#526071]">
+                        Syarat rilis: 180 hari setelah FHO (tercatat per kontrak proyek).
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Visualizer Controls */}
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E7EE] bg-[#F5F7FA] px-5 py-3">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={activeStepIdx === 0}
+                    onClick={() => setActiveStepIdx((i) => Math.max(0, i - 1))}
+                    className="inline-flex min-h-9 items-center rounded border border-[#CBD5E1] bg-white px-3 text-xs font-medium text-[#172B3D] hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    Tahap Sebelumnya
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveStepIdx((i) => (i + 1) % WORKFLOW_STEPS.length)
+                    }
+                    className="inline-flex min-h-9 items-center rounded bg-[#172B3D] px-3 text-xs font-medium text-white hover:bg-[#1F3950] cursor-pointer"
+                  >
+                    {activeStepIdx === WORKFLOW_STEPS.length - 1
+                      ? "Ulangi dari Tahap 01"
+                      : "Tahap Berikutnya"}
+                  </button>
+                </div>
+
+                <Link
+                  href="/claims/new?projectId=proj-1"
+                  onClick={() =>
+                    track("coba_demo_click", { location: "workflow_visualizer" })
+                  }
+                  className="text-xs font-semibold text-[#172B3D] underline underline-offset-4 hover:text-[#18A999]"
+                >
+                  Coba langsung alur ini di Demo
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
 
