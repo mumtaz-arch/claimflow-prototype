@@ -1,8 +1,8 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { ClaimFlowSymbol } from "@/components/shared/ClaimFlowLogo";
 
@@ -12,7 +12,7 @@ const HERO_ROLES = [
     summary:
       "Memantau status tagihan termin, pembayaran parsial atau overdue, dan posisi retensi.",
     image: "/images/hero/owner-subkontraktor.png",
-    alt: "Potret Owner Subkontraktor konstruksi memegang tablet",
+    alt: "Owner subkontraktor konstruksi memantau status tagihan termin dan retensi proyek melalui tablet",
     offsetClass: "lg:mt-0",
   },
   {
@@ -20,7 +20,7 @@ const HERO_ROLES = [
     summary:
       "Mengawal progres pekerjaan dan kelengkapan dokumen pendukung klaim.",
     image: "/images/hero/project-manager.png",
-    alt: "Potret Project Manager konstruksi membawa helm proyek dan gambar kerja",
+    alt: "Project Manager konstruksi membawa helm proyek dan gambar kerja untuk verifikasi progres klaim termin",
     offsetClass: "lg:mt-8",
   },
   {
@@ -28,7 +28,7 @@ const HERO_ROLES = [
     summary:
       "Menata berkas termin, melacak status approval, dan mencatat pembayaran.",
     image: "/images/hero/admin-proyek-finance.png",
-    alt: "Potret Admin Proyek dan Finance memegang laptop kerja",
+    alt: "Admin proyek dan finance konstruksi mengelola berkas dokumen klaim dan pencatatan pembayaran termin",
     offsetClass: "lg:mt-3",
   },
 ];
@@ -338,12 +338,13 @@ export function LandingPage() {
                       className={`overflow-hidden rounded-lg border border-[#DCE3EC] bg-white ${item.offsetClass}`}
                     >
                       <div className="aspect-[3/4] w-full overflow-hidden bg-[#E9EEF4]">
-                        <img
+                        <Image
                           src={item.image}
                           alt={item.alt}
                           width={864}
                           height={1152}
-                          fetchPriority="high"
+                          priority
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 240px"
                           className="h-full w-full object-cover object-top"
                         />
                       </div>
