@@ -108,7 +108,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-[#F6F7F9] text-slate-900">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-[236px] lg:shrink-0 lg:flex-col bg-[#172B3D] text-white border-r border-[#0F1E2B]">
+      <aside className="hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[236px] lg:shrink-0 lg:flex-col bg-[#172B3D] text-white border-r border-[#0F1E2B]">
         <Link
           href="/"
           title="Kembali ke Landing Page"
