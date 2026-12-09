@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -7,6 +8,7 @@ import {
   Plus,
   ChevronRight,
   FilePlus2,
+  X,
 } from "lucide-react";
 import { useClaimFlow } from "@/hooks/useClaimFlowStore";
 import {
@@ -23,8 +25,31 @@ import { StatusBadge } from "@/components/shared/StatusBadge";
 import { Button } from "@/components/ui/primitives";
 import { FinancialChart } from "@/components/dashboard/FinancialChart";
 
+const GUIDE_STORAGE_KEY = "claimflow_demo_guide_dismissed_v1";
+
 export default function DashboardPage() {
   const { state } = useClaimFlow();
+  const [showGuide, setShowGuide] = useState(true);
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(GUIDE_STORAGE_KEY) === "1") {
+        setShowGuide(false);
+      }
+    } catch {
+      // ignore storage access errors
+    }
+  }, []);
+
+  const dismissGuide = () => {
+    setShowGuide(false);
+    try {
+      window.localStorage.setItem(GUIDE_STORAGE_KEY, "1");
+    } catch {
+      // ignore storage access errors
+    }
+  };
+
   const metrics = getDashboardMetrics(state);
 
   const projectMap = new Map(state.projects.map((p) => [p.id, p]));
@@ -60,6 +85,62 @@ export default function DashboardPage() {
           </Link>
         </div>
       </div>
+
+      {/* Dismissible 3-Step Demo Guide Strip */}
+      {showGuide && (
+        <section
+          aria-label="Panduan cepat mencoba demo"
+          className="rounded-lg border border-[#18A999]/35 bg-white px-4 py-3.5"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-2 flex-1">
+              <p className="text-xs font-semibold text-[#172B3D]">
+                Panduan Cepat Demo (3 Langkah)
+              </p>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-xs">
+                <Link
+                  href="/projects/proj-1"
+                  className="flex items-center justify-between rounded border border-[#E2E7EE] bg-[#F5F7FA] px-3 py-2 text-[#172B3D] hover:border-[#18A999] transition-colors"
+                >
+                  <span>
+                    <strong className="text-[#18A999] mr-1">1.</strong>
+                    Lihat detail proyek & progres
+                  </span>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                </Link>
+                <Link
+                  href="/claims/new?projectId=proj-1"
+                  className="flex items-center justify-between rounded border border-[#E2E7EE] bg-[#F5F7FA] px-3 py-2 text-[#172B3D] hover:border-[#18A999] transition-colors"
+                >
+                  <span>
+                    <strong className="text-[#18A999] mr-1">2.</strong>
+                    Buat Progress Claim baru
+                  </span>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                </Link>
+                <Link
+                  href="/payments"
+                  className="flex items-center justify-between rounded border border-[#E2E7EE] bg-[#F5F7FA] px-3 py-2 text-[#172B3D] hover:border-[#18A999] transition-colors"
+                >
+                  <span>
+                    <strong className="text-[#18A999] mr-1">3.</strong>
+                    Catat pembayaran parsial
+                  </span>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                </Link>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={dismissGuide}
+              aria-label="Tutup panduan demo"
+              className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* 6-Column Financial Ledger Strip */}
       <section

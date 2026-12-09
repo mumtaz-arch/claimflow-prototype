@@ -3,8 +3,28 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { track } from "@vercel/analytics";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { ClaimFlowSymbol } from "@/components/shared/ClaimFlowLogo";
+
+const FAQ_ITEMS = [
+  {
+    q: "Bedanya apa dengan mencatat termin di Excel dan WhatsApp?",
+    a: "Di Excel dan WhatsApp, jadwal termin, kelengkapan dokumen, status revisi, pembayaran parsial, dan retensi biasanya terpisah di banyak file dan grup chat. ClaimFlow menyatukan semuanya per proyek sehingga pemilik usaha, PM, dan admin melihat status terbaru di satu tempat tanpa menyalin ulang data.",
+  },
+  {
+    q: "Kontrak kami memakai termin milestone tetap, bukan persentase progres. Apakah tetap cocok?",
+    a: "Cocok. Pada prototype ini kami menampilkan metode progress-based claim sebagai contoh, namun tipe klaim juga menyediakan opsi Milestone Termin dan Final Account. Struktur termin, dokumen, dan retensi dirancang fleksibel mengikuti ketentuan kontrak masing-masing proyek.",
+  },
+  {
+    q: "Apakah data yang saya masukkan di demo disimpan ke server?",
+    a: "Tidak. Versi ini adalah prototype interaktif tanpa backend. Seluruh perubahan proyek, klaim, pembayaran, atau pengaturan hanya tersimpan lokal di browser Anda sendiri, dan dapat dikembalikan ke data simulasi awal kapan saja lewat tombol Reset Demo Data.",
+  },
+  {
+    q: "Bagaimana cara ikut diskusi riset 15 menit atau program pilot awal?",
+    a: "Anda cukup mengisi form singkat di bagian bawah halaman ini (nama, bidang/perusahaan, dan peran Anda), lalu klik kirim untuk langsung terhubung ke WhatsApp tim ClaimFlow. Diskusi berlangsung santai selama 15 menit untuk memetakan alur termin di perusahaan Anda.",
+  },
+];
 
 const HERO_ROLES = [
   {
@@ -192,9 +212,35 @@ const BADGE_TONES = {
 export function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activePillarId, setActivePillarId] = useState<string>("claims");
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [leadName, setLeadName] = useState("");
+  const [leadCompany, setLeadCompany] = useState("");
+  const [leadRole, setLeadRole] = useState("Owner Subkontraktor");
+  const [leadError, setLeadError] = useState<string | null>(null);
 
   const activePillar =
     PILLARS.find((item) => item.id === activePillarId) ?? PILLARS[0];
+
+  const handlePilotSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!leadName.trim() || !leadCompany.trim()) {
+      setLeadError("Isi nama dan nama perusahaan atau bidang usaha Anda terlebih dahulu.");
+      return;
+    }
+    setLeadError(null);
+    track("pilot_form_submit", { role: leadRole });
+    const message = [
+      "Halo, saya ingin ikut diskusi riset / program pilot ClaimFlow.",
+      `Nama: ${leadName.trim()}`,
+      `Perusahaan / Bidang: ${leadCompany.trim()}`,
+      `Peran: ${leadRole}`,
+    ].join("\n");
+    window.open(
+      `https://wa.me/6285119527587?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
 
   return (
     <div className="min-h-screen bg-[#F5F7FA] text-[#172B3D]">
@@ -233,11 +279,18 @@ export function LandingPage() {
             >
               Fokus Pemantauan
             </a>
+            <a
+              href="#faq"
+              className="py-2 hover:text-[#172B3D] transition-colors"
+            >
+              FAQ
+            </a>
           </nav>
 
           <div className="flex items-center gap-2">
             <Link
               href="/dashboard"
+              onClick={() => track("coba_demo_click", { location: "navbar" })}
               className="inline-flex min-h-11 items-center justify-center rounded-md bg-[#172B3D] px-4 text-sm font-medium text-white transition-colors hover:bg-[#1F3950] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172B3D]"
             >
               Coba Demo
@@ -286,6 +339,13 @@ export function LandingPage() {
               >
                 Fokus Pemantauan
               </a>
+              <a
+                href="#faq"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-11 items-center rounded px-3 hover:bg-[#F5F7FA] hover:text-[#172B3D]"
+              >
+                FAQ
+              </a>
             </div>
           </nav>
         )}
@@ -311,6 +371,7 @@ export function LandingPage() {
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href="/dashboard"
+                    onClick={() => track("coba_demo_click", { location: "hero" })}
                     className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#172B3D] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1F3950] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172B3D]"
                   >
                     Coba Demo
@@ -553,27 +614,161 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 6. Ajakan Coba Demo */}
-        <section className="bg-white">
+        {/* 6. FAQ Spesifik Subkontraktor */}
+        <section id="faq" className="border-b border-[#E2E7EE] bg-white">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-lg border border-[#172B3D] bg-[#172B3D] px-6 py-10 text-white sm:px-10 md:flex-row md:items-center">
-              <div className="max-w-xl space-y-2">
-                <h2 className="text-2xl font-semibold tracking-tight text-white">
-                  Lihat langsung cara ClaimFlow merapikan pengajuan termin Anda
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-4 space-y-2">
+                <p className="text-xs font-semibold text-[#18A999]">
+                  Pertanyaan Umum
+                </p>
+                <h2 className="text-2xl font-semibold tracking-tight text-[#172B3D]">
+                  Hal yang sering ditanyakan tim subkontraktor
                 </h2>
-                <p className="text-sm leading-relaxed text-slate-300">
-                  Coba buat progress claim baru, ubah status approval, catat pembayaran
-                  parsial, dan pantau retensi langsung di prototype interaktif.
+                <p className="text-sm leading-relaxed text-[#34495E]">
+                  Jawaban singkat mengenai kecocokan alur kerja, status prototype, dan cara
+                  mengikuti riset awal.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Link
-                  href="/dashboard"
-                  className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#18A999] px-6 text-sm font-semibold text-[#0A221F] transition-colors hover:bg-[#1EC1AF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  Coba Demo
-                </Link>
+
+              <div className="lg:col-span-8 divide-y divide-[#E2E7EE] border-t border-b border-[#E2E7EE]">
+                {FAQ_ITEMS.map((item, idx) => {
+                  const isOpen = openFaqIdx === idx;
+                  return (
+                    <div key={item.q}>
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                        className="flex min-h-14 w-full items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-[#172B3D] hover:text-[#18A999] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172B3D]"
+                      >
+                        <span>{item.q}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-[#34495E] transition-transform ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {isOpen && (
+                        <p className="pb-4 pr-6 text-sm leading-relaxed text-[#34495E]">
+                          {item.a}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Ajakan Ikut Riset / Daftar Pilot & Coba Demo */}
+        <section id="daftar-pilot" className="bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+            <div className="grid grid-cols-1 gap-8 rounded-lg border border-[#172B3D] bg-[#172B3D] p-6 text-white sm:p-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-6 space-y-4">
+                <p className="text-xs font-semibold text-[#18A999]">
+                  Program Validasi & Pilot Awal
+                </p>
+                <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  Ikut diskusi 15 menit atau coba langsung prototype ClaimFlow
+                </h2>
+                <p className="text-sm leading-relaxed text-slate-300">
+                  Kami sedang mewawancarai pemilik subkontraktor, project manager, dan admin
+                  proyek untuk memastikan alur ClaimFlow benar-benar sesuai kebutuhan lapangan.
+                </p>
+                <div className="pt-1">
+                  <Link
+                    href="/dashboard"
+                    onClick={() => track("coba_demo_click", { location: "bottom_cta" })}
+                    className="inline-flex min-h-12 items-center justify-center rounded-md border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    Coba Demo Interaktif
+                  </Link>
+                </div>
+              </div>
+
+              <form
+                onSubmit={handlePilotSubmit}
+                className="lg:col-span-6 rounded-md bg-white p-5 text-[#172B3D] space-y-3.5"
+              >
+                <div>
+                  <h3 className="text-sm font-semibold text-[#172B3D]">
+                    Daftar Diskusi Riset / Pilot Awal
+                  </h3>
+                  <p className="mt-0.5 text-xs text-[#526071]">
+                    Isi singkat di bawah ini untuk lanjut otomatis ke WhatsApp tim ClaimFlow.
+                  </p>
+                </div>
+
+                {leadError && (
+                  <p className="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                    {leadError}
+                  </p>
+                )}
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="pilot-name"
+                      className="mb-1 block text-xs font-medium text-[#34495E]"
+                    >
+                      Nama Anda
+                    </label>
+                    <input
+                      id="pilot-name"
+                      type="text"
+                      value={leadName}
+                      onChange={(e) => setLeadName(e.target.value)}
+                      placeholder="Contoh: Budi Santoso"
+                      className="h-10 w-full rounded-md border border-[#CBD5E1] px-3 text-sm text-[#172B3D] placeholder:text-slate-400 focus:border-[#172B3D] focus:outline-none focus:ring-2 focus:ring-[#172B3D]/15"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="pilot-company"
+                      className="mb-1 block text-xs font-medium text-[#34495E]"
+                    >
+                      Perusahaan / Bidang
+                    </label>
+                    <input
+                      id="pilot-company"
+                      type="text"
+                      value={leadCompany}
+                      onChange={(e) => setLeadCompany(e.target.value)}
+                      placeholder="Contoh: Subkon MEP / PT ..."
+                      className="h-10 w-full rounded-md border border-[#CBD5E1] px-3 text-sm text-[#172B3D] placeholder:text-slate-400 focus:border-[#172B3D] focus:outline-none focus:ring-2 focus:ring-[#172B3D]/15"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="pilot-role"
+                    className="mb-1 block text-xs font-medium text-[#34495E]"
+                  >
+                    Peran Utama
+                  </label>
+                  <select
+                    id="pilot-role"
+                    value={leadRole}
+                    onChange={(e) => setLeadRole(e.target.value)}
+                    className="h-10 w-full rounded-md border border-[#CBD5E1] bg-white px-3 text-sm text-[#172B3D] focus:border-[#172B3D] focus:outline-none focus:ring-2 focus:ring-[#172B3D]/15"
+                  >
+                    <option value="Owner Subkontraktor">Owner / Direktur Subkontraktor</option>
+                    <option value="Project Manager">Project Manager / Site Manager</option>
+                    <option value="Admin Proyek / Finance">Admin Proyek / Finance</option>
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-[#18A999] px-5 text-sm font-semibold text-[#0A221F] transition-colors hover:bg-[#1EC1AF] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172B3D]"
+                >
+                  Kirim & Lanjut ke WhatsApp
+                </button>
+              </form>
             </div>
           </div>
         </section>

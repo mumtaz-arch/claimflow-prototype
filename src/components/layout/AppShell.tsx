@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { track } from "@vercel/analytics";
 import {
   LayoutDashboard,
   FolderKanban,
@@ -54,6 +55,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       )}`}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => track("whatsapp_click", { path: pathname })}
       aria-label="Hubungi kami via WhatsApp"
       title="Tanya tentang ClaimFlow via WhatsApp"
       className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-colors hover:bg-[#1EBE5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172B3D]"

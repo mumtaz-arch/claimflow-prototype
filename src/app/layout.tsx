@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ClaimFlowProvider } from "@/hooks/useClaimFlowStore";
 import { AppShell } from "@/components/layout/AppShell";
@@ -67,6 +68,7 @@ export default function RootLayout({
         <ClaimFlowProvider>
           <AppShell>{children}</AppShell>
         </ClaimFlowProvider>
+        <Analytics />
       </body>
     </html>
   );
