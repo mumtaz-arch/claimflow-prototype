@@ -16,6 +16,7 @@ import {
   Menu,
   X,
   Building2,
+  Home,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useClaimFlow } from "@/hooks/useClaimFlowStore";
@@ -106,7 +107,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen bg-[#F6F7F9] text-slate-900">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-[236px] lg:shrink-0 lg:flex-col bg-[#172B3D] text-white border-r border-[#0F1E2B]">
-        <div className="flex h-14 items-center gap-2.5 border-b border-white/10 px-4">
+        <Link
+          href="/"
+          title="Kembali ke Landing Page"
+          className="flex h-14 items-center gap-2.5 border-b border-white/10 px-4 transition-colors hover:bg-white/5"
+        >
           <ClaimFlowSymbol variant="dark" size={30} className="shrink-0" />
           <div className="min-w-0">
             <p className="text-sm font-semibold tracking-tight text-white">
@@ -114,7 +119,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </p>
             <p className="truncate text-[11px] text-slate-400">Progress Claim Admin</p>
           </div>
-        </div>
+        </Link>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-6" aria-label="Main navigation">
           <div>
@@ -151,12 +156,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           />
           <aside className="relative z-10 flex w-64 flex-col bg-[#172B3D] text-white">
             <div className="flex h-14 items-center justify-between border-b border-white/10 px-4">
-              <div className="flex items-center gap-2">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2"
+              >
                 <ClaimFlowSymbol variant="dark" size={26} />
                 <span className="text-sm font-semibold">
                   Claim<span className="font-medium text-slate-300">Flow</span>
                 </span>
-              </div>
+              </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
@@ -197,7 +206,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/"
+              title="Kembali ke Landing Page"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#D4DCE6] bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172B3D]"
+            >
+              <Home className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Beranda</span>
+            </Link>
             <Button
               variant="outline"
               size="sm"
