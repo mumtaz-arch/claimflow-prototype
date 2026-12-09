@@ -12,9 +12,17 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://claimflow-prototype.vercel.app"),
-  title: "ClaimFlow — Construction Progress Claim & Payment Tracking",
+  title: {
+    default: "ClaimFlow — Aplikasi Termin & Progress Claim Proyek Konstruksi",
+    template: "%s | ClaimFlow",
+  },
   description:
-    "Platform administrasi progress claim, dokumen pendukung, pembayaran proyek, dan retensi untuk subkontraktor konstruksi.",
+    "Prototype aplikasi manajemen progress claim, kelengkapan dokumen klaim, status approval termin, pembayaran parsial dan overdue, serta pemantauan retensi untuk subkontraktor konstruksi.",
+  // Default noindex for internal interactive demo routes; overridden to index on public landing page
+  robots: {
+    index: false,
+    follow: true,
+  },
   icons: {
     icon: [
       { url: "/brand/favicon.svg", type: "image/svg+xml" },
@@ -23,17 +31,17 @@ export const metadata: Metadata = {
     apple: [{ url: "/brand/app-icon.png", sizes: "512x512", type: "image/png" }],
   },
   openGraph: {
-    title: "ClaimFlow — Project Claims, Under Control.",
+    title: "ClaimFlow — Aplikasi Termin & Progress Claim Proyek Konstruksi",
     description:
-      "Pantau progress claim, dokumen pendukung, status approval, pembayaran, dan retensi proyek konstruksi dalam satu platform.",
-    url: "https://claimflow-prototype.vercel.app",
+      "Kelola progress claim, dokumen pendukung, status approval termin, pembayaran parsial atau overdue, dan retensi proyek konstruksi dalam satu alur.",
+    url: "https://claimflow-prototype.vercel.app/",
     siteName: "ClaimFlow",
     images: [
       {
         url: "/brand/og-banner.png",
         width: 1920,
         height: 1080,
-        alt: "ClaimFlow — Project Claims, Under Control.",
+        alt: "ClaimFlow — Aplikasi manajemen progress claim, dokumen, pembayaran, dan retensi proyek konstruksi",
       },
     ],
     locale: "id_ID",
@@ -41,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ClaimFlow — Project Claims, Under Control.",
+    title: "ClaimFlow — Aplikasi Termin & Progress Claim Proyek Konstruksi",
     description:
-      "Pantau progress claim, dokumen pendukung, pembayaran, dan retensi proyek konstruksi.",
+      "Pantau progress claim, dokumen pendukung, status approval, pembayaran parsial atau overdue, dan retensi proyek konstruksi.",
     images: ["/brand/og-banner.png"],
   },
 };
