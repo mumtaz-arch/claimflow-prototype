@@ -42,8 +42,41 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
 
+  const isPublicLanding = pathname === "/";
   const isActive = (href: string) =>
     pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
+
+  const floatingWhatsApp = (
+    <a
+      href={`https://wa.me/6285119527587?text=${encodeURIComponent(
+        "Halo, saya ingin bertanya terkait ClaimFlow."
+      )}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Hubungi kami via WhatsApp"
+      title="Tanya tentang ClaimFlow via WhatsApp"
+      className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-colors hover:bg-[#1EBE5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172B3D]"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 32 32"
+        className="h-6 w-6 fill-current"
+        aria-hidden="true"
+      >
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.396L3.1 28.8l6.588-1.728A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.436a10.6 10.6 0 0 1-5.408-1.482l-.388-.23-3.91 1.026 1.044-3.812-.252-.402a10.58 10.58 0 0 1-1.622-5.736c0-5.862 4.772-10.634 10.636-10.634 2.842 0 5.512 1.108 7.52 3.118a10.565 10.565 0 0 1 3.114 7.516c0 5.864-4.772 10.636-10.634 10.636zm5.834-7.968c-.32-.16-1.894-.934-2.188-1.042-.294-.106-.508-.16-.722.16-.214.32-.828 1.042-1.014 1.256-.186.214-.374.24-.694.08-.32-.16-1.352-.498-2.576-1.59-.952-.85-1.596-1.9-1.782-2.22-.186-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.722-1.74-.99-2.382-.26-.624-.524-.54-.722-.55h-.614c-.214 0-.56.08-.854.4-.294.32-1.122 1.096-1.122 2.674s1.148 3.102 1.308 3.316c.16.214 2.26 3.45 5.476 4.838.764.33 1.362.528 1.828.676.768.244 1.468.21 2.02.128.616-.092 1.894-.774 2.16-1.522.268-.748.268-1.388.188-1.522-.08-.134-.294-.214-.614-.374z" />
+      </svg>
+    </a>
+  );
+
+  if (isPublicLanding) {
+    return (
+      <>
+        {children}
+        <ToastViewport toasts={toasts} onDismiss={dismissToast} />
+        {floatingWhatsApp}
+      </>
+    );
+  }
 
   const renderNavLink = (item: (typeof MAIN_NAV)[number]) => {
     const Icon = item.icon;
@@ -211,26 +244,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       />
 
       <ToastViewport toasts={toasts} onDismiss={dismissToast} />
-
-      <a
-        href={`https://wa.me/6285119527587?text=${encodeURIComponent(
-          "Halo, saya ingin bertanya terkait ClaimFlow."
-        )}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Hubungi kami via WhatsApp"
-        title="Tanya tentang ClaimFlow via WhatsApp"
-        className="fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-md transition-colors hover:bg-[#1EBE5D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#172B3D]"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 32 32"
-          className="h-6 w-6 fill-current"
-          aria-hidden="true"
-        >
-          <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.396L3.1 28.8l6.588-1.728A12.74 12.74 0 0 0 16.004 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.8-12.8zm0 23.436a10.6 10.6 0 0 1-5.408-1.482l-.388-.23-3.91 1.026 1.044-3.812-.252-.402a10.58 10.58 0 0 1-1.622-5.736c0-5.862 4.772-10.634 10.636-10.634 2.842 0 5.512 1.108 7.52 3.118a10.565 10.565 0 0 1 3.114 7.516c0 5.864-4.772 10.636-10.634 10.636zm5.834-7.968c-.32-.16-1.894-.934-2.188-1.042-.294-.106-.508-.16-.722.16-.214.32-.828 1.042-1.014 1.256-.186.214-.374.24-.694.08-.32-.16-1.352-.498-2.576-1.59-.952-.85-1.596-1.9-1.782-2.22-.186-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.722-1.74-.99-2.382-.26-.624-.524-.54-.722-.55h-.614c-.214 0-.56.08-.854.4-.294.32-1.122 1.096-1.122 2.674s1.148 3.102 1.308 3.316c.16.214 2.26 3.45 5.476 4.838.764.33 1.362.528 1.828.676.768.244 1.468.21 2.02.128.616-.092 1.894-.774 2.16-1.522.268-.748.268-1.388.188-1.522-.08-.134-.294-.214-.614-.374z" />
-        </svg>
-      </a>
+      {floatingWhatsApp}
     </div>
   );
 }
